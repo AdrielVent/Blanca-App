@@ -1,0 +1,115 @@
+:root {
+  color-scheme: light;
+  --white: #fff;
+  --navy: #17283e;
+  --muted: #43566b;
+  --teal: #00645e;
+  --teal-deep: #004b46;
+  --tint: #eaf6f3;
+  --line: #c7d8d6;
+  --focus: #8a4000;
+  --radius: 0.75rem;
+  --measure: 65ch;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--navy);
+  font: 1rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(100% - 2 * var(--gutter), 64rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); padding-block: 1rem 0.5rem; }
+.brand { font-weight: 750; font-size: 1.125rem; }
+.sample { color: var(--teal); font-weight: 700; font-size: 0.875rem; }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-top: 0.5rem; }
+nav a, .text-action, .event-row a { display: inline-flex; align-items: center; min-height: 44px; }
+nav [aria-current] { font-weight: 750; text-decoration-thickness: 0.2em; }
+a { color: var(--teal); text-underline-offset: 0.2em; }
+a:hover { color: var(--teal-deep); }
+:focus-visible, main:focus, h1:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  top: 0.5rem;
+  z-index: 1;
+  background: var(--white);
+  padding: 0.65rem 1rem;
+}
+.skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+}
+main { padding-block: clamp(1.5rem, 5vw, 3rem); }
+.page-heading { margin-bottom: 1.5rem; }
+.profile { margin-top: 0.4rem; font-weight: 650; }
+.muted { color: var(--muted); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); }
+h3 { font-size: 1rem; }
+p { max-width: var(--measure); }
+h1 + p, h2 + p, h3 + p { margin-top: 0.5rem; }
+.feature, .card, .saved {
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: var(--radius);
+}
+.feature { background: var(--tint); }
+.event-row { margin-top: 1.5rem; padding-block: 1rem; border-block: 1px solid var(--line); }
+.saved, .question-panel { margin-top: 1.5rem; }
+.career-grid { display: grid; gap: 1rem; }
+.card h3 { margin-top: 1.25rem; }
+.card .text-action { margin-top: 0.5rem; }
+@media (min-width: 46rem) {
+  .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+button, summary { cursor: pointer; font: inherit; }
+.primary, .secondary {
+  min-height: 44px;
+  max-width: 100%;
+  border: 2px solid var(--teal);
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+}
+.primary { background: var(--teal); color: var(--white); }
+a.primary { display: inline-flex; align-items: center; }
+.primary:hover { color: var(--white); background: var(--teal-deep); }
+.secondary { background: var(--white); color: var(--teal); }
+.secondary:hover { background: var(--tint); }
+.secondary[aria-pressed="true"] { background: var(--tint); text-decoration: underline; }
+.feature > .primary, .saved button, form, details, footer button { margin-top: 1rem; }
+fieldset { min-inline-size: 0; margin: 0 0 1rem; border: 0; padding: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: 0.4rem; }
+.choice {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+.choice + .choice { margin-top: 0.4rem; }
+input[type="radio"] { flex: none; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--teal); }
+.saved-feedback { margin-top: 1rem; font-weight: 650; }
+.language { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.language-note { margin: 0.4rem 0 1.25rem; }
+summary { width: fit-content; }
+dt { font-weight: 700; }
+dd { margin: 0 0 0.5rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; color: var(--muted); }
+#status:not(:empty) { margin-top: 0.75rem; }
