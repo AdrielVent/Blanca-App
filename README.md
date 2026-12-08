@@ -1,4 +1,4 @@
-# Healthcare Career Readiness v0.1
+# Healthcare Career Readiness v0.2
 
 A fictional public demo for Blanca’s review. Students can compare two behavioral health careers and save one preset question for a sample career event. Caregivers can read the sample event details and a conversation prompt in English or Spanish. The two student views use English.
 
@@ -14,7 +14,13 @@ From the repository root, run:
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000/docs/>. Direct links use `#/student`, `#/careers`, and `#/family`.
+Open <http://localhost:8000/docs/>. Direct links use `#/student`, `#/careers`, `#/family`, and `#/saved`. The original three route URLs remain unchanged.
+
+## Navigation update (v0.2)
+
+Home now presents a small discovery feed; Careers, Family and Saved are direct destinations. The navigation uses labeled bottom tabs on mobile, a sidebar on wider screens, and non-fixed navigation on short viewports. The Saved destination uses the existing single preset question, not a new account or data store. Student views and Saved remain English; Family retains English/Spanish support.
+
+Design references: [YouTube Help — mobile navigation](https://support.google.com/youtube/answer/2398242?co=GENIE.Platform%3DAndroid&hl=en), [YouTube Help — desktop navigation](https://support.google.com/youtube/answer/2398242?co=GENIE.Platform%3DDesktop&hl=en), [W3C — Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), and [W3C — Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum). These are navigation and accessibility references, not clinical sources.
 
 ## Maintain the demo
 
@@ -30,6 +36,6 @@ Open <http://localhost:8000/docs/>. Direct links use `#/student`, `#/careers`, a
 3. Choose that branch and **/docs**, then select **Save**.
 4. Open the actual site URL shown in Pages after deployment succeeds.
 
-On the published site, directly open and reload all three routes. Check that the stylesheet and scripts load without errors. Save a question, reload Student Home, remove it, and reload again. Verify both caregiver languages and the event disclosure. Check keyboard focus, 200% zoom, and a 320 CSS px viewport.
+On the published site, directly open and reload all four routes. Check that the stylesheet and scripts load without errors. Save a question, reload Student Home and Saved, remove it from either destination, and reload again. Verify all four tabs, active indicators, browser back/forward, and the empty Saved state. Verify both caregiver languages and the event disclosure. Check keyboard focus, 200% zoom, and a 320 CSS px viewport.
 
 To roll back a bad update, revert its commit on the publishing branch and push the revert. After Pages rebuilds, repeat the smoke checks. To take a first release offline, unpublish it from Pages settings.

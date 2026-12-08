@@ -1,6 +1,22 @@
 "use strict";
 
-const routes = ["student", "careers", "family"];
+const routes = ["student", "careers", "family", "saved"];
+const navigationLabels = {
+  en: ["Home", "Careers", "Family", "Saved"],
+  es: ["Inicio", "Profesiones", "Familia", "Guardado"]
+};
+const iconPaths = {
+  student: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  careers: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8z"/>',
+  family: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/>',
+  saved: '<path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/>'
+};
+function icon(route) {
+  return `<svg class="route-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconPaths[route]}</svg>`;
+}
+function pageTitle(route, copy) {
+  return route === "saved" ? content.student.saved : copy.nav[routes.indexOf(route)];
+}
 const storageKey = "healthcare-career-readiness:v1";
 const questions = content.careers.questions;
 const main = document.querySelector("#main");
@@ -65,21 +81,35 @@ function studentView() {
       <p class="profile">${copy.profile}</p>
       <p class="muted">${copy.fictional}</p>
     </div>
-    <section class="feature">
-      <h2>${copy.lead}</h2>
-      <p>${copy.summary}</p>
-      <a class="primary" href="#/careers">${copy.explore}</a>
+    <h2 class="section-title">Start exploring</h2>
+    <div class="home-feed">
+      <a class="feed-card feed-feature" href="#/careers">
+        <span class="feed-icon">${icon("careers")}</span>
+        <span class="feed-copy"><span class="feed-eyebrow">Career exploration</span><strong>${copy.lead}</strong><span>${copy.summary}</span><span class="feed-action">${copy.explore} →</span></span>
+      </a>
+      <a class="feed-card" href="#/family">
+        <span class="feed-icon">${icon("family")}</span>
+        <span class="feed-copy"><span class="feed-eyebrow">${event.sampleEvent}</span><strong>${event.event}</strong><span>${event.eventIntro}</span><span class="feed-action">Family &amp; event details →</span></span>
+      </a>
+      <a class="feed-card" href="#/saved">
+        <span class="feed-icon">${icon("saved")}</span>
+        <span class="feed-copy"><strong>${copy.saved}</strong><span>${data.question ? questions[data.question] : "Choose a question to bring to the sample event."}</span><span class="feed-action">Open saved →</span></span>
+      </a>
+    </div>
+    ${data.question ? `<section class="saved quick-saved"><h2>${copy.saved}</h2><p>${questions[data.question]}</p><button class="secondary" id="remove" type="button">${copy.remove}</button></section>` : ""}`;
+}
+
+function savedView() {
+  const copy = content.student;
+  return `<div class="page-heading"><h1 tabindex="-1">Saved</h1><p>Your question for the sample career event.</p></div>
+    <section class="saved saved-library">
+      ${icon("saved")}
+      <h2>${copy.saved}</h2>
+      <p>${data.question ? questions[data.question] : "No question saved yet. Explore both careers and choose one to bring to the event."}</p>
+      ${data.question ? `<button class="secondary" id="remove" type="button">${copy.remove}</button>` : ""}
+      <a class="primary" href="#/careers">${data.question ? "Change question" : copy.explore}</a>
     </section>
-    <section class="event-row">
-      <p class="sample">${event.sampleEvent}</p>
-      <h2><a href="#/family">${event.event}</a></h2>
-    </section>
-    ${data.question ? `
-      <section class="saved">
-        <h2 id="saved-heading" tabindex="-1">${copy.saved}</h2>
-        <p>${questions[data.question]}</p>
-        <button class="secondary" id="remove" type="button">${copy.remove}</button>
-      </section>` : ""}`;
+    <a class="text-action" href="#/family">View sample event →</a>`;
 }
 
 function careersView() {
@@ -112,6 +142,7 @@ function careersView() {
         <button class="primary" type="submit">${copy.save}</button>
       </form>
       <p id="saved-feedback" class="saved-feedback" ${data.question ? "" : "hidden"}>${data.question ? `${copy.saved}: ${questions[data.question]}` : ""}</p>
+      <a id="saved-link" class="text-action" href="#/saved" ${data.question ? "" : "hidden"}>Open saved question →</a>
     </section>`;
 }
 
@@ -155,17 +186,18 @@ function render() {
   const language = viewLanguage();
   const copy = content[language];
   document.documentElement.lang = language;
-  document.title = `${copy.nav[routes.indexOf(currentRoute)]} | ${content.title}`;
+  document.title = `${pageTitle(currentRoute, copy)} | ${content.title}`;
   document.querySelector("#skip").textContent = copy.skip;
   document.querySelector("#sample").textContent = copy.sample;
   const nav = document.querySelector("#nav");
   nav.setAttribute("aria-label", copy.navigation);
   nav.innerHTML = routes.map((route, index) =>
-    `<a href="#/${route}" ${route === currentRoute ? 'aria-current="page"' : ""}>${copy.nav[index]}</a>`
+    `<a href="#/${route}" ${route === currentRoute ? 'aria-current="page"' : ""}>${icon(route)}<span>${navigationLabels[language][index]}</span></a>`
   ).join("");
   if (currentRoute === "student") main.innerHTML = studentView();
   if (currentRoute === "careers") main.innerHTML = careersView();
   if (currentRoute === "family") main.innerHTML = familyView(copy, language);
+  if (currentRoute === "saved") main.innerHTML = savedView();
   document.querySelector("#clear").textContent = copy.clear;
   updateStorageNote();
   footer.hidden = false;
@@ -178,7 +210,10 @@ function navigate(moveFocus) {
   eventOpen = false;
   status.textContent = "";
   render();
-  if (moveFocus) main.querySelector("h1").focus();
+  if (moveFocus) {
+    main.querySelector("h1").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 }
 
 document.querySelector("#skip").addEventListener("click", event => {
@@ -198,6 +233,7 @@ main.addEventListener("submit", event => {
   const feedback = document.querySelector("#saved-feedback");
   feedback.textContent = message;
   feedback.hidden = false;
+  document.querySelector("#saved-link").hidden = false;
   status.textContent = storageAvailable ? message : `${message}. ${content.en.temporary}`;
 });
 
