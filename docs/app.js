@@ -76,34 +76,47 @@ function studentView() {
   const copy = content.student;
   const event = content.en;
   return `
-    <div class="page-heading">
+    <div class="page-heading home-heading">
+      <p class="eyebrow">Student field guide</p>
       <h1 tabindex="-1">${copy.greeting}</h1>
       <p class="profile">${copy.profile}</p>
-      <p class="muted">${copy.fictional}</p>
+      <p class="muted small">${copy.fictional}</p>
     </div>
-    <h2 class="section-title">Start exploring</h2>
-    <div class="home-feed">
-      <a class="feed-card feed-feature" href="#/careers">
-        <span class="feed-icon">${icon("careers")}</span>
-        <span class="feed-copy"><span class="feed-eyebrow">Career exploration</span><strong>${copy.lead}</strong><span>${copy.summary}</span><span class="feed-action">${copy.explore} →</span></span>
-      </a>
-      <a class="feed-card" href="#/family">
-        <span class="feed-icon">${icon("family")}</span>
-        <span class="feed-copy"><span class="feed-eyebrow">${event.sampleEvent}</span><strong>${event.event}</strong><span>${event.eventIntro}</span><span class="feed-action">Family &amp; event details →</span></span>
-      </a>
-      <a class="feed-card" href="#/saved">
-        <span class="feed-icon">${icon("saved")}</span>
-        <span class="feed-copy"><strong>${copy.saved}</strong><span>${data.question ? questions[data.question] : "Choose a question to bring to the sample event."}</span><span class="feed-action">Open saved →</span></span>
-      </a>
-    </div>
-    ${data.question ? `<section class="saved quick-saved"><h2>${copy.saved}</h2><p>${questions[data.question]}</p><button class="secondary" id="remove" type="button">${copy.remove}</button></section>` : ""}`;
+    <section class="feature guide-feature" aria-labelledby="guide-title">
+      <div>
+        <p class="eyebrow">01 / Your next step</p>
+        <h2 id="guide-title">${copy.lead}</h2>
+        <p>${copy.summary}</p>
+        <a class="primary" href="#/careers">${copy.explore}</a>
+      </div>
+      <ol class="guide-steps" aria-label="What you will do">
+        <li>Compare the two roles.</li>
+        <li>Read the education requirements.</li>
+        <li>Choose a question for the sample event.</li>
+      </ol>
+    </section>
+    <section class="guide-section" aria-labelledby="event-title">
+      <p class="eyebrow">02 / Talk it through</p>
+      <h2 id="event-title">${event.event}</h2>
+      <p class="sample">${event.sampleEvent}</p>
+      <p>${event.eventIntro}</p>
+      <a class="text-action" href="#/family">View family and event details <span aria-hidden="true"> →</span></a>
+    </section>
+    <section class="guide-section" aria-labelledby="saved-title">
+      <p class="eyebrow">03 / Keep for later</p>
+      <h2 id="saved-title">${copy.saved}</h2>
+      <p>${data.question ? questions[data.question] : "No question saved yet."}</p>
+      <div class="inline-actions">
+        <a class="text-action" href="#/saved">Open saved question <span aria-hidden="true"> →</span></a>
+        ${data.question ? `<button class="secondary quiet-button" id="remove" type="button">${copy.remove}</button>` : ""}
+      </div>
+    </section>`;
 }
 
 function savedView() {
   const copy = content.student;
   return `<div class="page-heading"><h1 tabindex="-1">Saved</h1><p>Your question for the sample career event.</p></div>
     <section class="saved saved-library">
-      ${icon("saved")}
       <h2>${copy.saved}</h2>
       <p>${data.question ? questions[data.question] : "No question saved yet. Explore both careers and choose one to bring to the event."}</p>
       ${data.question ? `<button class="secondary" id="remove" type="button">${copy.remove}</button>` : ""}
@@ -162,7 +175,7 @@ function familyView(copy, language) {
       <h2>${copy.event}</h2>
       <p>${copy.eventIntro}</p>
       <details ${eventOpen ? "open" : ""}>
-        <summary class="primary">${copy.details}</summary>
+        <summary class="event-disclosure">${copy.details}</summary>
         <dl>
           <dt>${copy.when}</dt><dd>${copy.time}</dd>
           <dt>${copy.where}</dt><dd>${copy.location}</dd>
@@ -247,7 +260,7 @@ main.addEventListener("click", event => {
       `${content.student.removed} ${content.en.temporary}`;
   }
 
-  const language = event.target.dataset.language;
+  const language = event.target.closest("[data-language]")?.dataset.language;
   if (currentRoute === "family" && (language === "en" || language === "es") && language !== data.language) {
     eventOpen = main.querySelector("details").open;
     data.language = language;
