@@ -1,4 +1,4 @@
-# Healthcare Career Readiness v0.2
+# Healthcare Career Readiness v0.3
 
 A fictional public demo for Blanca’s review. Students can compare two behavioral health careers and save one preset question for a sample career event. Caregivers can read the sample event details and a conversation prompt in English or Spanish. The two student views use English.
 
@@ -15,6 +15,10 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000/docs/>. Direct links use `#/student`, `#/careers`, `#/family`, and `#/saved`. The original three route URLs remain unchanged.
+
+## Field guide update (v0.3)
+
+Home now uses an editorial reading layout: one career comparison action, a short ordered guide, then separate event and saved-question sections. The saved question appears only once on Home. Careers uses ruled articles; Family uses a disclosure link and Saved retains the same single-question controls. The original four routes, storage key, language scope, fictional content and no-account model are unchanged. See [DESIGN.md](DESIGN.md) for design rules and review gates.
 
 ## Navigation update (v0.2)
 

@@ -19,3 +19,7 @@
 ## Product decisions and sample content
 
 Jordan, the event and its logistics, the conversation prompt, the preset questions, and the exploration steps are prototype content. The local proposal and sample degree maps informed context only. The demo gives no degree audit or transfer-credit guidance. The Canva link was inaccessible, so the written design specification guided the layout.
+
+## Design references
+
+See [DESIGN.md](DESIGN.md) for dated historical GitHub references and the prototype's visual rules. No third-party code or artwork was copied.
