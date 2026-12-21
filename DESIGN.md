@@ -2,18 +2,39 @@
 
 This is a fictional review prototype, not an official school portal. It should help a student discover a healthcare role and take one useful next step. The initial student audience is grades 11–12; the current demo includes only two sample careers, a fictional event and one preset question.
 
-## Rules
+## v0.4 — a small, traditional resource website
 
-- Use the existing navy, teal, white, tint and line tokens. No gradients, glass, neon, decorative shadows, icon tiles or AI-generated stock art. Headings use a local serif; body and controls use the system sans. Reserve the accent for action, focus and information grouping.
-- Home is a reading guide: one primary action followed by a sample event and a single saved-question section. Do not duplicate the saved state. Do not invent progress scores or a personalized recommendation engine.
-- Careers uses titled articles with the same three headings in the same order. Keep the primary source link with each role. Family uses its own bilingual copy and a native details disclosure. Saved has an honest empty state and a real remove action.
-- Shared navigation keeps all four URLs and uses text plus familiar icons. The active state has a rule and weight in addition to color. Preserve keyboard focus, 44px targets, short viewport behavior and 320 CSS px reflow.
-- Do not add a backend, tracking, student records, real registrations, account roles or mentor messaging to this public demo. Never put private source materials in the public repo. Preserve the existing storage key and reset behavior.
-- Original illustration direction for later: one student-drawn illustration per meaningful pathway, explaining a work setting or task; provide text equivalents. No borrowed app art, logos or institutional endorsement.
+Treat this as a school-age career resource rather than a dashboard or a marketing landing page. It is not an official school website. The content should determine the layout.
+
+- One warm paper background, charcoal text, a deep green accent, and thin rules. Georgia headings and Arial body text are locally available; no custom font downloads. No decorative icon set, gradient, glass, shadows, badges, illustrations, giant hero artwork, or animation. Use square-edged controls and ordinary underlined links.
+- A real masthead and text navigation stay at the top on every viewport; the current route has a visible underline and heavier text. All four links remain visible without menus, bottom tabs or a fixed sidebar.
+- Home leads with both career names and their plain-language descriptions, followed by one exploration action. Family/event and saved question sit in a complementary column, which follows the career content on narrow screens. No decorative section numbers.
+- Careers uses two distinct articles with identical subheadings, adjacent on large screens and in reading order on small screens. Preserve each original BLS link. The question form uses native radio buttons and a single submit control.
+- Family uses a clear language switch and a native details disclosure. Saved has an honest empty state and a real remove action. Preserve language, source links, prototype disclaimers, hash routes, browser storage key, and reset behavior.
+- Keep layout and content in understandable HTML, CSS and vanilla JavaScript; no added runtime libraries or build step. The HTML document itself contains a useful no-JavaScript career-source fallback. Interactive views still require JavaScript.
+- No backend, tracking, student records, real registrations, account roles or mentor messaging. No private reference materials in the public repository. No fake institution logo, real-world endorsement, or invented statistics.
+- Original illustration direction for later: one student-created illustration per meaningful pathway, explaining a work setting or task; provide text equivalents. No borrowed app art.
+
+### Discussion and design rationale (reviewed December 21, 2026)
+
+Community discussions are qualitative design feedback, not proof of AI authorship. Patterns are adapted independently; no source code or visual assets were copied.
+
+| Reference | Date | Applied to this site |
+| --- | --- | --- |
+| [Hacker News — Web Design in 4 minutes](https://news.ycombinator.com/item?id=12166687) | 2016-07-26 | Lightweight site, deliberate typography, limited JavaScript. |
+| [Reddit r/web_design — HTML + CSS only?](https://www.reddit.com/r/web_design/comments/lci2ku/) | 2021-02-04 | Keep plain HTML/CSS and a little JS instead of adopting a framework for a small resource. |
+| [Reddit r/webdev — Very simple personal site](https://www.reddit.com/r/webdev/comments/et6lb1/) | 2020-01-24 | Consistent CSS variables and small, maintainable source files. |
+| [UX Stack Exchange — Visual navigation on mobile](https://ux.stackexchange.com/questions/75653/design-tips-and-best-practices-for-visual-navigation-on-mobile) | 2015-03-31 | Short text navigation rather than decorative menus and icons. |
+| [Reddit r/agency — Homogenous AI-generated websites](https://www.reddit.com/r/agency/comments/1skbxo0/an_entitled_rant_about_homogenous_aigenerated/) | 2026-04-13 | Avoid generic rounded cards, soft shadows and gradient marketing heroes. |
+| [Reddit r/webdev — AI Look and Feel](https://www.reddit.com/r/webdev/comments/1yi3b4q/ai_look_and_feel/) | 2026-12-11 | Make hierarchy and layout content-specific instead of just changing colors. |
+| [A List Apart — Separation: The Web Designer’s Dilemma](https://alistapart.com/article/separationdilemma/) | 2004-05-14 | Separate semantic content from presentation. |
+| [A List Apart — Responsive Web Design](https://alistapart.com/article/responsive-web-design/) | 2010-05-25 | Fluid reading widths and layouts adapted to narrow screens. |
+| [GOV.UK — Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) | 2017-10-10 | Direct wording, clear destinations, and understandable interface content. |
+| [Adriel’s portfolio design system](https://github.com/AdrielVent/adriel-portfolio/blob/main/DESIGN.md) | Reviewed 2026-12-21 | Restrained editorial hierarchy, ruled content, different layouts for different reading tasks. |
 
 ## References
 
-Historical revisions independently dated before 2022; these are references, not copied source or assets:
+Earlier v0.3 references retained for context; these are references, not copied source or assets:
 
 - [Tufte CSS, 2018-08-11](https://github.com/edwardtufte/tufte-css/tree/58d3cf8250b4898e57ba563a90391a5f4b1ed500): text-led pages, figures and captions.
 - [GOV.UK Frontend, 2021-12-22](https://github.com/alphagov/govuk-frontend/tree/de237af1f61e008be7fecd790bcd8e361b3a6960): restrained public-service controls and plain labels.
@@ -33,3 +54,4 @@ Mobbin returned candidate education dashboard screens but the preview images cou
 5. Confirm content with the project coordinator before adding institutional degree maps, real scholarships, pathways, events or mentor features. Student testing requires appropriate institutional approval.
 
 No real-user testing or institutional approval is claimed.
+

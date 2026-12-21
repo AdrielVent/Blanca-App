@@ -22,4 +22,5 @@ Jordan, the event and its logistics, the conversation prompt, the preset questio
 
 ## Design references
 
-See [DESIGN.md](DESIGN.md) for dated historical GitHub references and the prototype's visual rules. No third-party code or artwork was copied.
+See [DESIGN.md](DESIGN.md) for dated historical GitHub references, Reddit and developer forum discussions, established web design writing, the portfolio reference, and their concrete application to v0.4. No third-party code or artwork was copied.
+

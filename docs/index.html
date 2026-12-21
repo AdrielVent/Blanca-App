@@ -2,29 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="A sample career exploration demo for students and caregivers.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore two behavioral health careers and prepare a question for a sample career event.">
   <title>Healthcare Career Readiness</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=0.3">
-  <script defer src="./content.js?v=0.3"></script>
-  <script defer src="./app.js?v=0.3"></script>
+  <link rel="stylesheet" href="./styles.css?v=0.4">
+  <script defer src="./content.js?v=0.4"></script>
+  <script defer src="./app.js?v=0.4"></script>
 </head>
 <body>
   <a id="skip" class="skip" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <p class="brand" lang="en">Healthcare Career Readiness</p>
-      <p id="sample" class="sample">Concept draft — sample content</p>
+      <div class="masthead">
+        <p class="brand" lang="en">Healthcare Career Readiness</p>
+        <p id="sample" class="sample">Concept draft — sample content</p>
+      </div>
+      <nav id="nav" class="app-nav" aria-label="Main navigation" hidden>
+        <a href="#/student" aria-current="page">Home</a>
+        <a href="#/careers">Careers</a>
+        <a href="#/family">Family</a>
+        <a href="#/saved">Saved</a>
+      </nav>
     </div>
   </header>
-  <nav id="nav" class="app-nav" aria-label="Main navigation"></nav>
   <main id="main" class="wrap" tabindex="-1">
-    <noscript><p>Enable JavaScript to explore the careers, save a sample question, and switch the caregiver view to Spanish.</p></noscript>
+    <header class="page-heading">
+      <h1>Your future in healthcare</h1>
+      <p>Explore two behavioral health careers.</p>
+    </header>
+    <section class="reading-column">
+      <h2>Career profiles</h2>
+      <ul>
+        <li><a href="https://www.bls.gov/ooh/community-and-social-service/community-health-workers.htm">Community Health Worker</a></li>
+        <li><a href="https://www.bls.gov/ooh/community-and-social-service/substance-abuse-behavioral-disorder-and-mental-health-counselors.htm">Mental Health Counselor</a></li>
+      </ul>
+      <noscript><p>Enable JavaScript to compare careers, save a sample question and read the family view in English or Spanish.</p></noscript>
+    </section>
   </main>
   <footer class="wrap" id="footer" hidden>
-    <p id="storage-note"></p>
-    <button id="clear" class="secondary" type="button"></button>
+    <div class="footer-row">
+      <p id="storage-note"></p>
+      <button id="clear" class="quiet-button" type="button">Clear demo data</button>
+    </div>
     <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
   </footer>
 </body>

@@ -5,15 +5,6 @@ const navigationLabels = {
   en: ["Home", "Careers", "Family", "Saved"],
   es: ["Inicio", "Profesiones", "Familia", "Guardado"]
 };
-const iconPaths = {
-  student: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
-  careers: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8z"/>',
-  family: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/>',
-  saved: '<path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/>'
-};
-function icon(route) {
-  return `<svg class="route-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconPaths[route]}</svg>`;
-}
 function pageTitle(route, copy) {
   return route === "saved" ? content.student.saved : copy.nav[routes.indexOf(route)];
 }
@@ -76,72 +67,71 @@ function studentView() {
   const copy = content.student;
   const event = content.en;
   return `
-    <div class="page-heading home-heading">
-      <p class="eyebrow">Student field guide</p>
+    <header class="page-heading home-heading">
       <h1 tabindex="-1">${copy.greeting}</h1>
       <p class="profile">${copy.profile}</p>
       <p class="muted small">${copy.fictional}</p>
-    </div>
-    <section class="feature guide-feature" aria-labelledby="guide-title">
-      <div>
-        <p class="eyebrow">01 / Your next step</p>
+    </header>
+    <div class="home-layout">
+      <section class="pathways" aria-labelledby="guide-title">
         <h2 id="guide-title">${copy.lead}</h2>
         <p>${copy.summary}</p>
+        <dl class="role-index">
+          ${content.careers.roles.map(role => `
+            <dt>${role.name}</dt>
+            <dd>${role.text[0]}</dd>`).join("")}
+        </dl>
         <a class="primary" href="#/careers">${copy.explore}</a>
-      </div>
-      <ol class="guide-steps" aria-label="What you will do">
-        <li>Compare the two roles.</li>
-        <li>Read the education requirements.</li>
-        <li>Choose a question for the sample event.</li>
-      </ol>
-    </section>
-    <section class="guide-section" aria-labelledby="event-title">
-      <p class="eyebrow">02 / Talk it through</p>
-      <h2 id="event-title">${event.event}</h2>
-      <p class="sample">${event.sampleEvent}</p>
-      <p>${event.eventIntro}</p>
-      <a class="text-action" href="#/family">View family and event details <span aria-hidden="true"> →</span></a>
-    </section>
-    <section class="guide-section" aria-labelledby="saved-title">
-      <p class="eyebrow">03 / Keep for later</p>
-      <h2 id="saved-title">${copy.saved}</h2>
-      <p>${data.question ? questions[data.question] : "No question saved yet."}</p>
-      <div class="inline-actions">
-        <a class="text-action" href="#/saved">Open saved question <span aria-hidden="true"> →</span></a>
-        ${data.question ? `<button class="secondary quiet-button" id="remove" type="button">${copy.remove}</button>` : ""}
-      </div>
-    </section>`;
+      </section>
+      <aside class="home-aside" aria-label="Event and saved question">
+        <section aria-labelledby="event-title">
+          <h2 id="event-title">${event.event}</h2>
+          <p class="sample">${event.sampleEvent}</p>
+          <p>${event.eventIntro}</p>
+          <a class="text-action" href="#/family">View family and event details</a>
+        </section>
+        <section aria-labelledby="saved-title">
+          <h2 id="saved-title">${copy.saved}</h2>
+          <p>${data.question ? questions[data.question] : "No question saved yet."}</p>
+          <div class="inline-actions">
+            <a class="text-action" href="#/saved">Open saved question</a>
+            ${data.question ? `<button class="quiet-button" id="remove" type="button">${copy.remove}</button>` : ""}
+          </div>
+        </section>
+      </aside>
+    </div>`;
 }
 
 function savedView() {
   const copy = content.student;
-  return `<div class="page-heading"><h1 tabindex="-1">Saved</h1><p>Your question for the sample career event.</p></div>
-    <section class="saved saved-library">
-      <h2>${copy.saved}</h2>
-      <p>${data.question ? questions[data.question] : "No question saved yet. Explore both careers and choose one to bring to the event."}</p>
-      ${data.question ? `<button class="secondary" id="remove" type="button">${copy.remove}</button>` : ""}
-      <a class="primary" href="#/careers">${data.question ? "Change question" : copy.explore}</a>
-    </section>
-    <a class="text-action" href="#/family">View sample event →</a>`;
+  return `<header class="page-heading"><h1 tabindex="-1">${copy.saved}</h1><p>Your question for the sample career event.</p></header>
+    <section class="reading-column" aria-label="Saved question">
+      <p class="saved-question">${data.question ? questions[data.question] : "No question saved yet. Explore both careers and choose one to bring to the event."}</p>
+      <div class="inline-actions">
+        <a class="primary" href="#/careers">${data.question ? "Change question" : copy.explore}</a>
+        ${data.question ? `<button class="quiet-button" id="remove" type="button">${copy.remove}</button>` : ""}
+      </div>
+      <p><a class="text-action" href="#/family">View sample event</a></p>
+    </section>`;
 }
 
 function careersView() {
   const copy = content.careers;
   return `
-    <div class="page-heading">
+    <header class="page-heading">
       <h1 tabindex="-1">${copy.title}</h1>
       <p>${copy.intro}</p>
-    </div>
-    <div class="career-grid">
+    </header>
+    <div class="career-comparison">
       ${copy.roles.map(role => `
-        <article class="card">
+        <article class="career">
           <h2>${role.name}</h2>
           ${copy.headings.map((heading, index) => `<h3>${heading}</h3><p>${role.text[index]}</p>`).join("")}
-          <a class="text-action" href="${role.url}" aria-label="${copy.source} for ${role.name}, U.S. Bureau of Labor Statistics">${copy.source}</a>
+          <p class="source"><a href="${role.url}" aria-label="Read the BLS career profile for ${role.name}">Read the BLS career profile</a></p>
         </article>`).join("")}
     </div>
-    <section class="feature question-panel">
-      <h2>${copy.questionTitle}</h2>
+    <section class="question-panel reading-column" aria-labelledby="question-title">
+      <h2 id="question-title">${copy.questionTitle}</h2>
       <p>${copy.instructions}</p>
       <form id="question-form">
         <fieldset>
@@ -155,39 +145,43 @@ function careersView() {
         <button class="primary" type="submit">${copy.save}</button>
       </form>
       <p id="saved-feedback" class="saved-feedback" ${data.question ? "" : "hidden"}>${data.question ? `${copy.saved}: ${questions[data.question]}` : ""}</p>
-      <a id="saved-link" class="text-action" href="#/saved" ${data.question ? "" : "hidden"}>Open saved question →</a>
+      <a id="saved-link" class="text-action" href="#/saved" ${data.question ? "" : "hidden"}>Open saved question</a>
     </section>`;
 }
 
 function familyView(copy, language) {
   return `
-    <div class="language" role="group" aria-label="${copy.language}">
-      <button class="secondary" type="button" data-language="en" lang="en" aria-pressed="${language === "en"}">English</button>
-      <span aria-hidden="true">/</span>
-      <button class="secondary" type="button" data-language="es" lang="es" aria-pressed="${language === "es"}">Español</button>
-    </div>
-    <p class="muted language-note">${copy.languages}</p>
-    <div class="page-heading">
-      <h1 tabindex="-1">${copy.nav[2]}</h1>
-    </div>
-    <section class="feature">
-      <p class="sample">${copy.sampleEvent}</p>
-      <h2>${copy.event}</h2>
-      <p>${copy.eventIntro}</p>
-      <details ${eventOpen ? "open" : ""}>
-        <summary class="event-disclosure">${copy.details}</summary>
-        <dl>
-          <dt>${copy.when}</dt><dd>${copy.time}</dd>
-          <dt>${copy.where}</dt><dd>${copy.location}</dd>
-        </dl>
-        <h3>${copy.expect}</h3>
-        <p>${copy.agenda}</p>
-      </details>
-    </section>
-    <section class="event-row">
-      <h2>${copy.help}</h2>
-      <p>${copy.prompt}</p>
-    </section>`;
+    <header class="page-heading family-heading">
+      <div>
+        <h1 tabindex="-1">${copy.nav[2]}</h1>
+        <p class="muted small">${copy.languages}</p>
+      </div>
+      <div class="language" role="group" aria-label="${copy.language}">
+        <button class="language-button" type="button" data-language="en" lang="en" aria-pressed="${language === "en"}">English</button>
+        <span aria-hidden="true">/</span>
+        <button class="language-button" type="button" data-language="es" lang="es" aria-pressed="${language === "es"}">Español</button>
+      </div>
+    </header>
+    <div class="family-layout">
+      <section class="event" aria-labelledby="family-event-title">
+        <p class="sample">${copy.sampleEvent}</p>
+        <h2 id="family-event-title">${copy.event}</h2>
+        <p>${copy.eventIntro}</p>
+        <details ${eventOpen ? "open" : ""}>
+          <summary class="event-disclosure">${copy.details}</summary>
+          <dl>
+            <dt>${copy.when}</dt><dd>${copy.time}</dd>
+            <dt>${copy.where}</dt><dd>${copy.location}</dd>
+          </dl>
+          <h3>${copy.expect}</h3>
+          <p>${copy.agenda}</p>
+        </details>
+      </section>
+      <aside class="family-aside" aria-labelledby="family-help-title">
+        <h2 id="family-help-title">${copy.help}</h2>
+        <p>${copy.prompt}</p>
+      </aside>
+    </div>`;
 }
 
 function updateStorageNote() {
@@ -204,8 +198,9 @@ function render() {
   document.querySelector("#sample").textContent = copy.sample;
   const nav = document.querySelector("#nav");
   nav.setAttribute("aria-label", copy.navigation);
+  nav.hidden = false;
   nav.innerHTML = routes.map((route, index) =>
-    `<a href="#/${route}" ${route === currentRoute ? 'aria-current="page"' : ""}>${icon(route)}<span>${navigationLabels[language][index]}</span></a>`
+    `<a href="#/${route}" ${route === currentRoute ? 'aria-current="page"' : ""}>${navigationLabels[language][index]}</a>`
   ).join("");
   if (currentRoute === "student") main.innerHTML = studentView();
   if (currentRoute === "careers") main.innerHTML = careersView();
@@ -290,3 +285,4 @@ document.querySelector("#clear").addEventListener("click", () => {
 loadData();
 navigate(false);
 window.addEventListener("hashchange", () => navigate(true));
+

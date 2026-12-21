@@ -40,7 +40,7 @@ function boot(hash = "#/student", stored = null, blocked = false) {
   };
 }
 const x = boot();
-check("home renders next step", x.node("#main").innerHTML.includes("Your future in healthcare") && x.node("#main").innerHTML.includes("01 / Your next step"));
+check("home renders career introduction", x.node("#main").innerHTML.includes("Your future in healthcare") && x.node("#main").innerHTML.includes("Compare two behavioral health careers"));
 for (const route of ["careers", "family", "saved", "student"]) {
   x.go("#/" + route);
   check("route " + route, x.api.route === route && x.node("#nav").innerHTML.includes('href="#/' + route + '" aria-current="page"'));
@@ -69,3 +69,4 @@ const w = boot("#/careers", null, true); w.submit("training");
 check("storage denied still allows session save", w.api.state.question === "training" && !w.api.storageAvailable);
 w.clear(); check("storage denied reset clears session", w.api.state.question === null);
 console.log(passed + " simulated checks passed.");
+

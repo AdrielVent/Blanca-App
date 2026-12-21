@@ -1,4 +1,4 @@
-# Healthcare Career Readiness v0.3
+# Healthcare Career Readiness v0.4
 
 A fictional public demo for Blanca’s review. Students can compare two behavioral health careers and save one preset question for a sample career event. Caregivers can read the sample event details and a conversation prompt in English or Spanish. The two student views use English.
 
@@ -15,6 +15,12 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000/docs/>. Direct links use `#/student`, `#/careers`, `#/family`, and `#/saved`. The original three route URLs remain unchanged.
+
+## Website redesign (v0.4)
+
+This version replaces the application-style shell with a traditional resource website: a masthead, four visible text links, an editorial reading area, and a modest companion column. The home page previews both actual career profiles. Careers, Family and Saved have their own distinct reading layouts. No framework, external fonts, added dependencies or build step. The HTML document offers links to both BLS profiles even if JavaScript is unavailable; the interactive demo still requires JavaScript.
+
+The four hash routes, original career text, single saved question, browser storage key, clear-data control and bilingual family view remain unchanged. See [DESIGN.md](DESIGN.md#v04--a-small-traditional-resource-website) for sources, forum discussions and design constraints.
 
 ## Field guide update (v0.3)
 
@@ -33,6 +39,14 @@ Design references: [YouTube Help — mobile navigation](https://support.google.c
 - Update navigation, rendering, and storage behavior in [docs/app.js](docs/app.js).
 - Review facts against [SOURCES.md](SOURCES.md) when changing career copy. Keep private reference materials outside the repository.
 
+## Test
+
+```sh
+node tests/demo-smoke.cjs
+```
+
+For the optional browser smoke test, run the local server above and install Playwright in a separate development environment (not a site runtime dependency). Run `node tests/browser-smoke.cjs` with Playwright available to Node. Set `DEMO_URL` to test another server, `CHROMIUM_EXECUTABLE` for a custom Chromium binary, and optionally `SCREENSHOT_DIR` to an existing directory to capture screenshots. The test exercises 1440, 768, 390 and 320 CSS px, persistence, language, route history and a no-JavaScript fallback. It does not replace manual accessibility or real-device testing.
+
 ## Publish after review
 
 1. Commit and push the reviewed files to the intended branch of `AdrielVent/Blanca-App`. Its GitHub default branch setting is `main`. Use the branch that actually contains the reviewed files.
@@ -40,6 +54,7 @@ Design references: [YouTube Help — mobile navigation](https://support.google.c
 3. Choose that branch and **/docs**, then select **Save**.
 4. Open the actual site URL shown in Pages after deployment succeeds.
 
-On the published site, directly open and reload all four routes. Check that the stylesheet and scripts load without errors. Save a question, reload Student Home and Saved, remove it from either destination, and reload again. Verify all four tabs, active indicators, browser back/forward, and the empty Saved state. Verify both caregiver languages and the event disclosure. Check keyboard focus, 200% zoom, and a 320 CSS px viewport.
+On the published site, directly open and reload all four routes. Check that the stylesheet and scripts load without errors. Save a question, reload Student Home and Saved, remove it from either destination, and reload again. Verify all four navigation links, active indicators, browser back/forward, and the empty Saved state. Verify both caregiver languages and the event disclosure. Check keyboard focus, 200% zoom, and a 320 CSS px viewport.
 
 To roll back a bad update, revert its commit on the publishing branch and push the revert. After Pages rebuilds, repeat the smoke checks. To take a first release offline, unpublish it from Pages settings.
+
