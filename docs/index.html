@@ -3,49 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore two behavioral health careers and prepare a question for a sample career event.">
-  <title>Healthcare Career Readiness</title>
+  <meta name="description" content="Explore healthcare careers and build a fictional student plan.">
+  <title>Home | Healthcare Career Readiness</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=0.4">
-  <script defer src="./content.js?v=0.4"></script>
-  <script defer src="./app.js?v=0.4"></script>
+  <link rel="stylesheet" href="./styles.css?v=0.5">
+  <script defer src="./content.js?v=0.5"></script>
+  <script defer src="./app.js?v=0.5"></script>
 </head>
-<body>
-  <a id="skip" class="skip" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="wrap">
-      <div class="masthead">
-        <p class="brand" lang="en">Healthcare Career Readiness</p>
-        <p id="sample" class="sample">Concept draft — sample content</p>
-      </div>
-      <nav id="nav" class="app-nav" aria-label="Main navigation" hidden>
-        <a href="#/student" aria-current="page">Home</a>
-        <a href="#/careers">Careers</a>
-        <a href="#/family">Family</a>
-        <a href="#/saved">Saved</a>
-      </nav>
+<body data-page="index.html">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./index.html">Healthcare Career Readiness</a>
+      <span class="prototype" id="prototype">Concept prototype · Sample content</span>
     </div>
+    <nav class="wrap navigation" aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./careers.html">Careers</a>
+        <a href="./pathways.html">Pathways</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./family.html">Family</a>
+        <a href="./profile.html">My plan</a>
+    </nav>
   </header>
   <main id="main" class="wrap" tabindex="-1">
-    <header class="page-heading">
-      <h1>Your future in healthcare</h1>
-      <p>Explore two behavioral health careers.</p>
+    <header class="page-lead home-lead">
+      <p class="context">Career exploration for students and families</p>
+      <h1>Find your future in healthcare.</h1>
+      <p class="lede">Discover behavioral and mental health careers, explore the education behind them, and plan a next step.</p>
+      <div class="actions"><a class="button" href="./profile.html">Help me find a career</a><a href="./careers.html">Browse careers on my own</a></div>
     </header>
-    <section class="reading-column">
-      <h2>Career profiles</h2>
-      <ul>
-        <li><a href="https://www.bls.gov/ooh/community-and-social-service/community-health-workers.htm">Community Health Worker</a></li>
-        <li><a href="https://www.bls.gov/ooh/community-and-social-service/substance-abuse-behavioral-disorder-and-mental-health-counselors.htm">Mental Health Counselor</a></li>
-      </ul>
-      <noscript><p>Enable JavaScript to compare careers, save a sample question and read the family view in English or Spanish.</p></noscript>
-    </section>
-  </main>
-  <footer class="wrap" id="footer" hidden>
-    <div class="footer-row">
-      <p id="storage-note"></p>
-      <button id="clear" class="quiet-button" type="button">Clear demo data</button>
+    <div class="two-col">
+      <div>
+        <section>
+          <h2 class="section-title">Explore the pathways</h2>
+          <ul class="directory">
+            <li><a href="./pathways.html#community"><strong>Community health</strong></a><p>Find ways to connect people with health information and community resources.</p></li>
+            <li><a href="./pathways.html#mental"><strong>Mental health</strong></a><p>Explore a career helping people with mental health concerns.</p></li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2 class="section-title">Resources to get started</h2>
+          <ul class="plain-links">
+            <li><a href="./resources.html#college">College and financial aid</a></li>
+            <li><a href="./resources.html#opportunities">Career exploration opportunities</a></li>
+            <li><a href="./resources.html#glossary">Healthcare career glossary</a></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="rail">
+        <h2>My plan</h2>
+        <p id="home-plan">Start a fictional student profile to see suggested next steps.</p>
+        <p><a id="home-plan-link" href="./profile.html">Set up my plan</a></p>
+        <hr>
+        <h2>For families</h2>
+        <p>Explore a sample career Q&amp;A and conversation prompts in English or Spanish.</p>
+        <p><a href="./family.html">Visit the family page</a></p>
+      </aside>
     </div>
-    <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <footer class="wrap footer">
+    <p id="privacy-note">This is a fictional demonstration. Selections stay in this browser; no accounts or student records.</p>
+    <button id="clear" class="link-button" type="button" hidden>Clear demo data</button>
+    <p id="status" role="status" aria-live="polite"></p>
   </footer>
 </body>
 </html>

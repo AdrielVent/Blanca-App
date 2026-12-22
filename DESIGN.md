@@ -1,6 +1,29 @@
-# Design system: healthcare career field guide
+# Healthcare Career Readiness — visual and interaction rules
 
-This is a fictional review prototype, not an official school portal. It should help a student discover a healthcare role and take one useful next step. The initial student audience is grades 11–12; the current demo includes only two sample careers, a fictional event and one preset question.
+## v0.5 — traditional multi-page student resource
+
+Reference direction: 2010–2018 institutional and editorial sites, not a nostalgia parody. Keep genuine HTML documents, text links, native form controls, visible navigation, a restrained school-resource masthead, thin rules, white reading surfaces, Georgia and Arial, and a single forest-green action color. Blue distinguishes the mental health route with text labels; color never stands alone. No gradient, glass, ornamental cards, icons, dashboards full of metrics, artificial progress percentages, advertising, follower counts or copied platform branding.
+
+- Home offers guided exploration and direct browsing, not compulsory signup.
+- My plan presents school stage and interest in two reversible steps; the output is a plain suggested next step, not a validated aptitude test. No personal data is requested.
+- Pathway routes use semantic ordered lists styled as transit-like tracks; desktop reads left to right and phones top to bottom. Show alternate paths and explicit curriculum uncertainty.
+- The career articles retain direct BLS links. Resources are real official links arranged by purpose; no fake opportunities or deadlines.
+- The Family page is bilingual, other pages English. All static pages render without JavaScript. Retain the old bookmarks and storage key when JS runs.
+- Use native buttons/links, real focus, and clear reset; do not make a decorative element clickable. Do not add a backend to this prototype.
+- Maintain six unique page headings, descriptive links, consistent current-page indicators, 320px reflow and a readable desktop measure.
+
+### Mobbin references (inspected 2026-12-22)
+
+These are current web screens, not historical screenshots or templates. Only interaction ideas were used; no assets or code copied.
+
+- [Meetup interest selection](https://mobbin.com/screens/8c0cbd2e-93d3-4931-9bb3-f371179beed7): a focused question and obvious continuation action. Use native choices instead of chips and progress decoration.
+- [Skillshare interest selection](https://mobbin.com/screens/fb609585-e968-4931-aafb-9add214ee398): clearly labeled learning interests. Replace photographic tile grid with readable native choices.
+- [Kit topic selection](https://mobbin.com/screens/c3a863dc-03ce-480e-bfbe-2fb16c570944): visible forward/back progression. Adapt the sequence, not the visual style.
+- [Upwork search and results](https://mobbin.com/screens/a01e24c8-02c2-41ae-b007-8441fb370933): useful distinction between main results and supporting rail; no commercial controls or rankings in this prototype.
+
+Historical design, competitive and academic citations: [RESEARCH.md](RESEARCH.md).
+
+### Previous v0.4 design (retained for historical reference)
 
 ## v0.4 — a small, traditional resource website
 

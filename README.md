@@ -1,43 +1,25 @@
-# Healthcare Career Readiness v0.4
+# Healthcare Career Readiness — v0.5
 
-A fictional public demo for Blanca’s review. Students can compare two behavioral health careers and save one preset question for a sample career event. Caregivers can read the sample event details and a conversation prompt in English or Spanish. The two student views use English.
+A fictional review prototype, not an official Hofstra or NYC Public Schools portal. It explores a student-friendly behavioral and mental health career resource based on the project coordinator's feedback.
 
-The demo has no accounts, registration, submissions, tracking, backend, or student records. The only persisted values are the preset question ID and caregiver language in the browser storage key `healthcare-career-readiness:v1`. Clear demo data resets both and removes that key. When storage is unavailable, changes last until reload or close.
+## Use the demo
 
-Future scope includes grade 9–12 roadmaps, portfolios, scholarships, calendars, official degree maps, real RSVPs, installs, and account permissions.
+- **Home:** choose guided exploration or browse independently.
+- **Careers:** compare two sourced career profiles and save a career or question.
+- **Pathways:** follow illustrative education/training routes. Save a pathway for later. The routes do not prescribe courses, degree credit, admissions or licensure.
+- **Resources:** curated official career and college information and a glossary.
+- **Family:** choose English or Spanish, read sample event details and a conversation prompt.
+- **My plan:** a two-question fictional profile (grade/stage and interest) produces a transparent suggested next step. Edit the choices or remove saved careers/questions.
 
-## Preview locally
+All six are actual HTML documents with real hyperlinks and directly loadable URLs. The four original hash bookmarks redirect to the appropriate page when JavaScript is available. Static pages and sources are readable without JavaScript; saving and language switching require it. No accounts, backend, registration, analytics, tracking, student records, private text fields or external scripts. The demo keeps only allowlisted selections under the existing browser storage key `healthcare-career-readiness:v1`. Clear demo data removes that key. Browser data is not secure or shared across devices.
 
-From the repository root, run:
+## Run locally
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000/docs/>. Direct links use `#/student`, `#/careers`, `#/family`, and `#/saved`. The original three route URLs remain unchanged.
-
-## Website redesign (v0.4)
-
-This version replaces the application-style shell with a traditional resource website: a masthead, four visible text links, an editorial reading area, and a modest companion column. The home page previews both actual career profiles. Careers, Family and Saved have their own distinct reading layouts. No framework, external fonts, added dependencies or build step. The HTML document offers links to both BLS profiles even if JavaScript is unavailable; the interactive demo still requires JavaScript.
-
-The four hash routes, original career text, single saved question, browser storage key, clear-data control and bilingual family view remain unchanged. See [DESIGN.md](DESIGN.md#v04--a-small-traditional-resource-website) for sources, forum discussions and design constraints.
-
-## Field guide update (v0.3)
-
-Home now uses an editorial reading layout: one career comparison action, a short ordered guide, then separate event and saved-question sections. The saved question appears only once on Home. Careers uses ruled articles; Family uses a disclosure link and Saved retains the same single-question controls. The original four routes, storage key, language scope, fictional content and no-account model are unchanged. See [DESIGN.md](DESIGN.md) for design rules and review gates.
-
-## Navigation update (v0.2)
-
-Home now presents a small discovery feed; Careers, Family and Saved are direct destinations. The navigation uses labeled bottom tabs on mobile, a sidebar on wider screens, and non-fixed navigation on short viewports. The Saved destination uses the existing single preset question, not a new account or data store. Student views and Saved remain English; Family retains English/Spanish support.
-
-Design references: [YouTube Help — mobile navigation](https://support.google.com/youtube/answer/2398242?co=GENIE.Platform%3DAndroid&hl=en), [YouTube Help — desktop navigation](https://support.google.com/youtube/answer/2398242?co=GENIE.Platform%3DDesktop&hl=en), [W3C — Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), and [W3C — Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum). These are navigation and accessibility references, not clinical sources.
-
-## Maintain the demo
-
-- Edit bilingual copy, careers, preset questions, and sample event details in [docs/content.js](docs/content.js).
-- Edit colors and shared spacing in the CSS custom properties at the top of [docs/styles.css](docs/styles.css).
-- Update navigation, rendering, and storage behavior in [docs/app.js](docs/app.js).
-- Review facts against [SOURCES.md](SOURCES.md) when changing career copy. Keep private reference materials outside the repository.
+Open <http://localhost:8000/docs/>. Edit individual page HTML for content and navigation. The shared stylesheet is `docs/styles.css`. Browser-only state, onboarding, language switching and legacy redirects are in `docs/app.js`; bilingual event copy and preset questions are in `docs/content.js`. The current career profiles are written directly into `docs/careers.html`.
 
 ## Test
 
@@ -45,16 +27,16 @@ Design references: [YouTube Help — mobile navigation](https://support.google.c
 node tests/demo-smoke.cjs
 ```
 
-For the optional browser smoke test, run the local server above and install Playwright in a separate development environment (not a site runtime dependency). Run `node tests/browser-smoke.cjs` with Playwright available to Node. Set `DEMO_URL` to test another server, `CHROMIUM_EXECUTABLE` for a custom Chromium binary, and optionally `SCREENSHOT_DIR` to an existing directory to capture screenshots. The test exercises 1440, 768, 390 and 320 CSS px, persistence, language, route history and a no-JavaScript fallback. It does not replace manual accessibility or real-device testing.
+For optional Chromium browser tests, serve the repository and have Playwright available to Node in a development environment (not a site dependency). Run `node tests/browser-smoke.cjs`. Set `DEMO_URL` to an alternate static site URL, `CHROMIUM_EXECUTABLE` for a custom Chromium binary, and optionally `SCREENSHOT_DIR` to an existing directory. Check on actual iPhone Safari and with keyboard/screen reader accommodations before institutional review.
 
-## Publish after review
+## Deployment
 
-1. Commit and push the reviewed files to the intended branch of `AdrielVent/Blanca-App`. Its GitHub default branch setting is `main`. Use the branch that actually contains the reviewed files.
-2. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Choose that branch and **/docs**, then select **Save**.
-4. Open the actual site URL shown in Pages after deployment succeeds.
+GitHub Pages remains the existing production demo host: `main`, `/docs`, no build step. [Open the demo](https://adrielvent.github.io/Blanca-App/). The optional root `vercel.json` describes an equivalent no-build static deployment, not an active Vercel project. Do not connect unrelated databases or create real student accounts. See [RESEARCH.md](RESEARCH.md) for infrastructure and student privacy review conditions.
 
-On the published site, directly open and reload all four routes. Check that the stylesheet and scripts load without errors. Save a question, reload Student Home and Saved, remove it from either destination, and reload again. Verify all four navigation links, active indicators, browser back/forward, and the empty Saved state. Verify both caregiver languages and the event disclosure. Check keyboard focus, 200% zoom, and a 320 CSS px viewport.
+## Research and review
 
-To roll back a bad update, revert its commit on the publishing branch and push the revert. After Pages rebuilds, repeat the smoke checks. To take a first release offline, unpublish it from Pages settings.
+- [DESIGN.md](DESIGN.md): current visual direction, inspected Mobbin references, historic references and implementation rules.
+- [RESEARCH.md](RESEARCH.md): primary-source competitive, academic, technical and privacy research.
+- [SOURCES.md](SOURCES.md): content sources.
 
+Next steps require project coordinator review: validate partner-specific degree maps and salary data, test with appropriate institutional approval, establish the exact audience, and agree on any school-portal integration. Scholarship eligibility, career portfolio uploads, real mentorship, events and accounts are not implemented or confirmed.

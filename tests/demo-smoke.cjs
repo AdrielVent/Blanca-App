@@ -1,72 +1,18 @@
-// Run with: node tests/demo-smoke.cjs
-// Simulates the DOM boundary and storage; does not test browser layout or accessibility.
-const fs = require("node:fs");
-const path = require("node:path");
-const assert = require("node:assert/strict");
-const vm = require("node:vm");
-const source = ["content.js", "app.js"].map(file =>
-  fs.readFileSync(path.join(__dirname, "../docs", file), "utf8")).join("\n");
-let passed = 0;
-function check(name, value) { assert.ok(value, name); passed++; console.log("PASS", name); }
-function boot(hash = "#/student", stored = null, blocked = false) {
-  const listeners = {}, nodes = new Map(), storage = new Map(stored === null ? [] : [["healthcare-career-readiness:v1", stored]]);
-  function node(key) {
-    if (!nodes.has(key)) nodes.set(key, {
-      innerHTML: "", textContent: "", hidden: false, open: false, dataset: {},
-      setAttribute() {}, addEventListener(type, fn) { listeners[key + ":" + type] = fn; },
-      querySelector(sel) { return node(key + " " + sel); }, focus() {}, append() {}
-    });
-    return nodes.get(key);
-  }
-  const document = { documentElement: {}, title: "", querySelector: node, createElement: () => ({}) };
-  const localStorage = {
-    getItem(k) { if (blocked) throw Error("blocked"); return storage.get(k) ?? null; },
-    setItem(k, v) { if (blocked) throw Error("blocked"); storage.set(k, v); },
-    removeItem(k) { if (blocked) throw Error("blocked"); storage.delete(k); }
-  };
-  const location = { hash };
-  const history = { replaceState(_, __, v) { location.hash = v; } };
-  const window = { scrollTo() {}, addEventListener(type, fn) { listeners["window:" + type] = fn; } };
-  const FormData = class { constructor(target) { this.target = target; } get() { return this.target.selected; } };
-  const ctx = vm.createContext({document, localStorage, location, history, window, FormData});
-  const api = vm.runInContext(source + "\n({get state(){return {...data}},get route(){return currentRoute},get storageAvailable(){return storageAvailable}})", ctx);
-  return {
-    api, node, storage, document,
-    go(route) { location.hash = route; listeners["window:hashchange"](); },
-    submit(id) { listeners["#main:submit"]({target:{id:"question-form",selected:id},preventDefault(){}}); },
-    remove() { listeners["#main:click"]({target:{id:"remove",closest(){return null;}}}); },
-    lang(lang) { listeners["#main:click"]({target:{id:"",closest(){return {dataset:{language:lang}};}}}); },
-    clear() { listeners["#clear:click"](); }
-  };
+// Run with node tests/demo-smoke.cjs. Tests static markup and pure state rules.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const root=path.join(__dirname,"../docs");
+const js=fs.readFileSync(path.join(root,"app.js"),"utf8");
+const ctx=vm.createContext({});
+const api=vm.runInContext(fs.readFileSync(path.join(root,"content.js"),"utf8")+"\n"+js.split("const $ =")[0]+"\n({normalize,recommendation})",ctx);
+let n=0;function test(name,fn){fn();console.log("PASS",name);n++;}
+const json=x=>JSON.parse(JSON.stringify(x));
+test("empty state",()=>assert.deepEqual(json(api.normalize(null)),{question:null,language:"en",stage:null,interest:null,careers:[]}));
+test("v0.4 migration",()=>assert.deepEqual(json(api.normalize({question:"training",language:"es"})),{question:"training",language:"es",stage:null,interest:null,careers:[]}));
+test("discard unsupported data and deduplicate",()=>assert.deepEqual(json(api.normalize({name:"Private",stage:"bad",interest:"mental",careers:["community","community","bad"],question:"bad"})),{question:null,language:"en",stage:null,interest:null,careers:["community"]}));
+for(const stage of ["9","10","11","12","college"])for(const interest of ["community","mental","unsure"])test(stage+" "+interest,()=>{assert.equal(api.normalize({stage,interest}).stage,stage);assert.ok(api.recommendation(stage,interest).text);assert.match(api.recommendation(stage,interest).href,/^\.\/(pathways|careers)\.html/);});
+for(const f of ["index","careers","pathways","resources","family","profile"]){
+  const html=fs.readFileSync(path.join(root,f+".html"),"utf8");
+  test(f+" semantics",()=>{assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);assert.equal((html.match(/aria-current="page"/g)||[]).length,1);assert.match(html,/id="main"/);assert.match(html,/Concept prototype/);});
+  test(f+" local links",()=>{for(const [,link] of html.matchAll(/href="\.\/([^"#?]+)(?:[#?][^"]*)?"/g))assert.ok(fs.existsSync(path.join(root,link)),link);});
 }
-const x = boot();
-check("home renders career introduction", x.node("#main").innerHTML.includes("Your future in healthcare") && x.node("#main").innerHTML.includes("Compare two behavioral health careers"));
-for (const route of ["careers", "family", "saved", "student"]) {
-  x.go("#/" + route);
-  check("route " + route, x.api.route === route && x.node("#nav").innerHTML.includes('href="#/' + route + '" aria-current="page"'));
-}
-x.go("#/careers");
-for (const id of ["training", "typicalDay", "firstStep"]) {
-  x.submit(id);
-  check("save " + id, x.api.state.question === id && JSON.parse(x.storage.get("healthcare-career-readiness:v1")).question === id);
-}
-x.go("#/student");
-check("one saved question on home", (x.node("#main").innerHTML.match(/What can I do in high school to explore this role\?/g) || []).length === 1);
-x.remove(); check("remove from home", x.api.state.question === null);
-x.go("#/careers"); x.submit("training"); x.go("#/saved");
-check("saved route displays value", x.node("#main").innerHTML.includes("What training would I need?"));
-x.remove(); check("remove from saved", x.node("#main").innerHTML.includes("No question saved yet"));
-x.go("#/family"); x.node("#main details").open = true; x.lang("es");
-check("Spanish family and details retained", x.document.documentElement.lang === "es" && x.node("#main").innerHTML.includes("Preguntas y respuestas") && x.node("#main").innerHTML.includes("<details open>"));
-x.go("#/student"); check("student stays English", x.document.documentElement.lang === "en");
-x.go("#/family"); check("family preference retained", x.document.documentElement.lang === "es");
-x.clear(); check("reset clears preference and storage", x.api.state.language === "en" && !x.storage.has("healthcare-career-readiness:v1"));
-x.go("#/bogus"); check("unknown route falls back", x.api.route === "student");
-const y = boot("#/saved", JSON.stringify({question:"training",language:"es"}));
-check("restores saved question on reload", y.api.state.question === "training");
-const z = boot("#/family", "broken"); check("corrupt JSON falls back", z.api.state.question === null && z.api.state.language === "en");
-const w = boot("#/careers", null, true); w.submit("training");
-check("storage denied still allows session save", w.api.state.question === "training" && !w.api.storageAvailable);
-w.clear(); check("storage denied reset clears session", w.api.state.question === null);
-console.log(passed + " simulated checks passed.");
-
+console.log(n+" static and state checks passed");

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two behavioral health careers and their training.">
+  <title>Compare careers | Healthcare Career Readiness</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=0.5">
+  <script defer src="./content.js?v=0.5"></script>
+  <script defer src="./app.js?v=0.5"></script>
+</head>
+<body data-page="careers.html">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./index.html">Healthcare Career Readiness</a>
+      <span class="prototype" id="prototype">Concept prototype · Sample content</span>
+    </div>
+    <nav class="wrap navigation" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./careers.html" aria-current="page">Careers</a>
+        <a href="./pathways.html">Pathways</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./family.html">Family</a>
+        <a href="./profile.html">My plan</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <header class="page-lead"><h1>Compare careers</h1><p class="lede">Read about both roles and decide which path you want to explore.</p></header>
+    <div class="comparison">
+      <article id="community">
+        <h2>Community Health Worker</h2>
+        <h3>What they do</h3><p>Help people find health and social services, share health information, and advocate for community needs.</p>
+        <h3>Education and training</h3><p>A high school diploma or equivalent and on-the-job training are typical. Some employers seek further education, and some states require certification.</p>
+        <h3>What you can do now</h3><p>Find a health resource in your community and practice explaining how someone could use it.</p>
+        <p><a href="https://www.bls.gov/ooh/community-and-social-service/community-health-workers.htm">U.S. Bureau of Labor Statistics career profile</a></p>
+        <p><a href="./pathways.html#community">Explore community health pathway</a></p>
+        <button class="secondary save-career" data-career="community" type="button" hidden>Save this career</button>
+      </article>
+      <article id="mental">
+        <h2>Mental Health Counselor</h2>
+        <h3>What they do</h3><p>Work with people on mental health concerns, help them set treatment goals, and teach coping skills.</p>
+        <h3>Education and training</h3><p>A master’s degree and an internship are typical. Mental health counselors need a state license. Check your state’s specific requirements.</p>
+        <h3>What you can do now</h3><p>Ask a school counselor which classes could help you explore psychology and practice listening skills.</p>
+        <p><a href="https://www.bls.gov/ooh/community-and-social-service/substance-abuse-behavioral-disorder-and-mental-health-counselors.htm">U.S. Bureau of Labor Statistics career profile</a></p>
+        <p><a href="./pathways.html#mental">Explore mental health pathway</a></p>
+        <button class="secondary save-career" data-career="mental" type="button" hidden>Save this career</button>
+      </article>
+    </div>
+    <section class="section reading">
+      <h2>Prepare a question for the sample career event</h2>
+      <p>Choose one question. Saving replaces your previous selection.</p>
+      <form id="question-form" hidden>
+        <fieldset><legend>Which question would you like to bring?</legend>
+          <label class="choice"><input type="radio" name="question" value="training" required> What training would I need?</label>
+          <label class="choice"><input type="radio" name="question" value="typicalDay" required> What does a typical day look like?</label>
+          <label class="choice"><input type="radio" name="question" value="firstStep" required> What can I do in high school to explore this role?</label>
+        </fieldset>
+        <button class="button" type="submit">Save question</button>
+      </form>
+      <p id="question-feedback" role="status"></p><p><a href="./profile.html#saved">View my saved selections</a></p>
+      <noscript><p>Enable JavaScript to save a question in this browser.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p id="privacy-note">This is a fictional demonstration. Selections stay in this browser; no accounts or student records.</p>
+    <button id="clear" class="link-button" type="button" hidden>Clear demo data</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional career-interest profile and saved selections.">
+  <title>My plan | Healthcare Career Readiness</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=0.5">
+  <script defer src="./content.js?v=0.5"></script>
+  <script defer src="./app.js?v=0.5"></script>
+</head>
+<body data-page="profile.html">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./index.html">Healthcare Career Readiness</a>
+      <span class="prototype" id="prototype">Concept prototype · Sample content</span>
+    </div>
+    <nav class="wrap navigation" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./careers.html">Careers</a>
+        <a href="./pathways.html">Pathways</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./family.html">Family</a>
+        <a href="./profile.html" aria-current="page">My plan</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <header class="page-lead"><h1>My plan</h1><p class="lede">Use Jordan, a fictional student, to explore a possible next step. No name, school, email address or account is required.</p></header>
+    <div class="two-col">
+      <section>
+        <h2>Tell us about Jordan</h2>
+        <form id="profile-form" hidden>
+          <fieldset id="profile-step1"><legend>Where are they in school?</legend>
+            <label for="stage">School stage</label>
+            <select id="stage" name="stage" required><option value="">Choose one</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="college">First-year college</option></select>
+          </fieldset>
+          <fieldset id="profile-step2" hidden><legend>What interests them?</legend>
+            <label class="choice"><input type="radio" name="interest" value="community" required> Connecting people with health resources</label>
+            <label class="choice"><input type="radio" name="interest" value="mental" required> Listening and supporting mental wellness</label>
+            <label class="choice"><input type="radio" name="interest" value="unsure" required> I'm still exploring</label>
+          </fieldset>
+          <div class="actions"><button id="profile-next" class="button" type="button">Continue</button><button id="profile-back" class="secondary" type="button" hidden>Back</button><button id="profile-submit" class="button" type="submit" hidden>Show my next step</button><a href="./careers.html">Browse without a profile</a></div>
+        </form>
+        <p id="plan-feedback" role="status"></p>
+        <noscript><p>Enable JavaScript to build a plan, or <a href="./careers.html">browse careers without a profile</a>.</p></noscript>
+        <section class="section" id="recommendation" hidden><h2>Suggested next step</h2><p id="suggestion"></p><p><a id="suggestion-link" href="./careers.html">Explore a career</a></p></section>
+      </section>
+      <aside class="rail" id="saved">
+        <h2>Saved selections</h2>
+        <h3>Careers</h3><ul id="saved-careers"><li>No careers saved yet.</li></ul>
+        <p><a href="./careers.html">Browse careers</a></p>
+        <hr><h3>Career event question</h3><p id="saved-question">No question saved yet.</p>
+        <button id="remove-question" class="link-button" type="button" hidden>Remove question</button>
+        <p><a href="./careers.html#question-form">Choose a question</a></p>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <p id="privacy-note">This is a fictional demonstration. Selections stay in this browser; no accounts or student records.</p>
+    <button id="clear" class="link-button" type="button" hidden>Clear demo data</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </footer>
+</body>
+</html>

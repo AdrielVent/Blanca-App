@@ -1,288 +1,152 @@
 "use strict";
 
-const routes = ["student", "careers", "family", "saved"];
-const navigationLabels = {
-  en: ["Home", "Careers", "Family", "Saved"],
-  es: ["Inicio", "Profesiones", "Familia", "Guardado"]
-};
-function pageTitle(route, copy) {
-  return route === "saved" ? content.student.saved : copy.nav[routes.indexOf(route)];
-}
-const storageKey = "healthcare-career-readiness:v1";
+// Static pages remain usable without JavaScript. Only fictional selections are stored.
+const key = "healthcare-career-readiness:v1";
 const questions = content.careers.questions;
-const main = document.querySelector("#main");
-const footer = document.querySelector("#footer");
-const status = document.querySelector("#status");
-const defaults = { question: null, language: "en" };
-let data = { ...defaults };
-let storageAvailable = true;
-let currentRoute;
-let eventOpen = false;
-
-function knownQuestion(id) {
-  return typeof id === "string" && Object.hasOwn(questions, id);
+const careerNames = {community:"Community Health Worker", mental:"Mental Health Counselor"};
+const stages = ["9","10","11","12","college"];
+const interests = ["community","mental","unsure"];
+const defaults = () => ({question:null,language:"en",stage:null,interest:null,careers:[]});
+function normalize(value) {
+  const d=defaults();
+  if (!value || typeof value !== "object") return d;
+  if (typeof value.question==="string" && Object.hasOwn(questions,value.question)) d.question=value.question;
+  if (value.language==="es") d.language="es";
+  if (stages.includes(value.stage) && interests.includes(value.interest)) {
+    d.stage=value.stage; d.interest=value.interest;
+  }
+  if (Array.isArray(value.careers)) d.careers=[...new Set(value.careers.filter(x=>Object.hasOwn(careerNames,x)))];
+  return d;
 }
-
-function loadData() {
-  let raw;
+function recommendation(stage,interest) {
+  const next=stage==="college" ? "Discuss degree prerequisites and experiential learning with your advisor." :
+    stage==="12" ? "Ask an advisor about applications, financial aid and program requirements." :
+    "Ask a school counselor about relevant classes and career exploration opportunities.";
+  if (interest==="community") return {text:"Explore community health work. "+next,href:"./pathways.html#community",label:"View community health pathway"};
+  if (interest==="mental") return {text:"Explore mental health counseling. "+next,href:"./pathways.html#mental",label:"View mental health pathway"};
+  return {text:"Compare the two careers before deciding. "+next,href:"./careers.html",label:"Compare careers"};
+}
+const stageLabel = x => x==="college" ? "First-year college" : "Grade "+x;
+const $ = id => document.getElementById(id);
+let data=defaults(),available=true;
+let raw=null;
+try { raw=localStorage.getItem(key); } catch { available=false; }
+try { data=normalize(JSON.parse(raw)); } catch { data=defaults(); }
+function save(clear=false) {
   try {
-    raw = localStorage.getItem(storageKey);
-    // Check write access without changing the existing value or touching other keys.
-    if (raw === null) {
-      localStorage.setItem(storageKey, JSON.stringify(defaults));
-      localStorage.removeItem(storageKey);
-    } else {
-      localStorage.setItem(storageKey, raw);
+    if (clear) localStorage.removeItem(key); else localStorage.setItem(key,JSON.stringify(data));
+    available=true;
+  } catch { available=false; }
+}
+const page=document.body.dataset.page;
+const legacy={"#/student":"./index.html","#/careers":"./careers.html","#/family":"./family.html","#/saved":"./profile.html#saved"};
+if (page==="index.html" && Object.hasOwn(legacy,location.hash)) {
+  if (location.hash==="#/student") history.replaceState(null,"","./index.html");
+  else location.replace(legacy[location.hash]);
+}
+function note(message, target="status") {
+  if ($(target)) $(target).textContent=message+(available ? "" : (data.language==="es" && page==="family.html" ? " El almacenamiento no está disponible." : " Browser storage unavailable; changes may not survive navigation."));
+}
+function updateButtons() {
+  for(const button of document.querySelectorAll(".save-career")) {
+    const chosen=data.careers.includes(button.dataset.career);
+    button.hidden=false;
+    button.textContent=chosen ? "Remove from my plan" : (page==="pathways.html" ? "Save this pathway" : "Save this career");
+    button.setAttribute("aria-pressed",String(chosen));
+  }
+}
+function profileStep(step) {
+  if (!$("profile-form")) return;
+  $("profile-step1").hidden=step!==1;
+  $("profile-step2").hidden=step!==2;
+  $("profile-next").hidden=step!==1;
+  $("profile-back").hidden=step!==2;
+  $("profile-submit").hidden=step!==2;
+  document.querySelectorAll('input[name="interest"]').forEach(x=>x.required=step===2);
+}
+$("profile-next")?.addEventListener("click",()=>{
+  if (!$("stage").reportValidity()) return;
+  profileStep(2);document.querySelector('input[name="interest"]').focus();
+});
+$("profile-back")?.addEventListener("click",()=>{profileStep(1);$("stage").focus();});
+function refresh() {
+  if ($("home-plan")) {
+    $("home-plan").textContent=data.stage ? stageLabel(data.stage)+" · "+(data.interest==="unsure"?"Still exploring":careerNames[data.interest]) : "Start a fictional student profile to see suggested next steps.";
+    $("home-plan-link").textContent=data.stage?"View my plan":"Set up my plan";
+  }
+  if ($("profile-form")) {
+    $("profile-form").hidden=false;
+    $("stage").value=data.stage||"";
+    document.querySelectorAll('input[name="interest"]').forEach(x=>x.checked=x.value===data.interest);
+    $("recommendation").hidden=!data.stage;
+    if(data.stage) {
+      const r=recommendation(data.stage,data.interest);
+      $("suggestion").textContent=r.text; $("suggestion-link").href=r.href; $("suggestion-link").textContent=r.label;
     }
-  } catch {
-    storageAvailable = false;
   }
-  try {
-    const saved = JSON.parse(raw);
-    if (saved && typeof saved === "object") {
-      data.question = knownQuestion(saved.question) ? saved.question : null;
-      data.language = saved.language === "es" ? "es" : "en";
+  if ($("question-form")) {
+    $("question-form").hidden=false;
+    document.querySelectorAll('input[name="question"]').forEach(x=>x.checked=x.value===data.question);
+  }
+  if ($("saved-question")) {
+    $("saved-question").textContent=data.question?questions[data.question]:"No question saved yet.";
+    $("remove-question").hidden=!data.question;
+  }
+  if ($("saved-careers")) {
+    $("saved-careers").replaceChildren();
+    if (!data.careers.length) {
+      const li=document.createElement("li");li.textContent="No careers saved yet.";$("saved-careers").append(li);
     }
-  } catch {
-    // Invalid JSON uses the default selections.
+    for (const id of data.careers) {
+      const li=document.createElement("li"),a=document.createElement("a"),b=document.createElement("button");
+      a.href="./pathways.html#"+id;a.textContent=careerNames[id];
+      b.type="button";b.className="link-button";b.textContent="Remove";b.setAttribute("aria-label","Remove "+careerNames[id]);
+      b.addEventListener("click",()=>{data.careers=data.careers.filter(x=>x!==id);save();refresh();note("Career removed.");$("saved").querySelector("a").focus();});
+      li.append(a,document.createTextNode(" "),b);$("saved-careers").append(li);
+    }
   }
+  updateButtons();
+  if (page==="family.html") translate();
 }
-
-function persist(clear = false) {
-  try {
-    if (clear) localStorage.removeItem(storageKey);
-    else localStorage.setItem(storageKey, JSON.stringify(data));
-    storageAvailable = true;
-  } catch {
-    storageAvailable = false;
-  }
-  return storageAvailable;
+function translate() {
+  const lang=data.language,copy=content[lang];
+  const extras=lang==="es"?{familyTitle:"Para familias y cuidadores",pathwaysLink:"Explorar rutas (en inglés)",languages:"Esta página está disponible en inglés y español. Las otras páginas están en inglés.",prototype:"Prototipo conceptual · Contenido de ejemplo",privacy:"Demostración ficticia. Las selecciones se quedan en este navegador; no hay cuentas ni expedientes estudiantiles.",clear:"Borrar datos de la demostración"}:{familyTitle:"For families and caregivers",pathwaysLink:"Explore pathways (English)",languages:"This family page is available in English and Spanish. Other pages are in English.",prototype:"Concept prototype · Sample content",privacy:"This is a fictional demonstration. Selections stay in this browser; no accounts or student records.",clear:"Clear demo data"};
+  document.documentElement.lang=lang;
+  document.title=extras.familyTitle+" | Healthcare Career Readiness";
+  document.querySelectorAll("[data-copy]").forEach(el=>{el.textContent=extras[el.dataset.copy]||copy[el.dataset.copy];});
+  $("prototype").textContent=extras.prototype;$("privacy-note").textContent=extras.privacy;$("clear").textContent=extras.clear;
+  document.querySelector(".skip").textContent=copy.skip;
+  document.querySelector(".brand").lang="en";
+  const labels=lang==="es"?["Inicio","Profesiones","Rutas","Recursos","Familia","Mi plan"]:["Home","Careers","Pathways","Resources","Family","My plan"];
+  document.querySelector(".navigation").setAttribute("aria-label",copy.navigation);
+  document.querySelectorAll(".navigation a").forEach((a,i)=>a.textContent=labels[i]);
+  $("language-controls").hidden=false;
+  $("language-controls").setAttribute("aria-label",copy.language);
+  document.querySelectorAll("[data-language]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===lang)));
 }
-
-function viewLanguage() {
-  return currentRoute === "family" ? data.language : "en";
-}
-
-function studentView() {
-  const copy = content.student;
-  const event = content.en;
-  return `
-    <header class="page-heading home-heading">
-      <h1 tabindex="-1">${copy.greeting}</h1>
-      <p class="profile">${copy.profile}</p>
-      <p class="muted small">${copy.fictional}</p>
-    </header>
-    <div class="home-layout">
-      <section class="pathways" aria-labelledby="guide-title">
-        <h2 id="guide-title">${copy.lead}</h2>
-        <p>${copy.summary}</p>
-        <dl class="role-index">
-          ${content.careers.roles.map(role => `
-            <dt>${role.name}</dt>
-            <dd>${role.text[0]}</dd>`).join("")}
-        </dl>
-        <a class="primary" href="#/careers">${copy.explore}</a>
-      </section>
-      <aside class="home-aside" aria-label="Event and saved question">
-        <section aria-labelledby="event-title">
-          <h2 id="event-title">${event.event}</h2>
-          <p class="sample">${event.sampleEvent}</p>
-          <p>${event.eventIntro}</p>
-          <a class="text-action" href="#/family">View family and event details</a>
-        </section>
-        <section aria-labelledby="saved-title">
-          <h2 id="saved-title">${copy.saved}</h2>
-          <p>${data.question ? questions[data.question] : "No question saved yet."}</p>
-          <div class="inline-actions">
-            <a class="text-action" href="#/saved">Open saved question</a>
-            ${data.question ? `<button class="quiet-button" id="remove" type="button">${copy.remove}</button>` : ""}
-          </div>
-        </section>
-      </aside>
-    </div>`;
-}
-
-function savedView() {
-  const copy = content.student;
-  return `<header class="page-heading"><h1 tabindex="-1">${copy.saved}</h1><p>Your question for the sample career event.</p></header>
-    <section class="reading-column" aria-label="Saved question">
-      <p class="saved-question">${data.question ? questions[data.question] : "No question saved yet. Explore both careers and choose one to bring to the event."}</p>
-      <div class="inline-actions">
-        <a class="primary" href="#/careers">${data.question ? "Change question" : copy.explore}</a>
-        ${data.question ? `<button class="quiet-button" id="remove" type="button">${copy.remove}</button>` : ""}
-      </div>
-      <p><a class="text-action" href="#/family">View sample event</a></p>
-    </section>`;
-}
-
-function careersView() {
-  const copy = content.careers;
-  return `
-    <header class="page-heading">
-      <h1 tabindex="-1">${copy.title}</h1>
-      <p>${copy.intro}</p>
-    </header>
-    <div class="career-comparison">
-      ${copy.roles.map(role => `
-        <article class="career">
-          <h2>${role.name}</h2>
-          ${copy.headings.map((heading, index) => `<h3>${heading}</h3><p>${role.text[index]}</p>`).join("")}
-          <p class="source"><a href="${role.url}" aria-label="Read the BLS career profile for ${role.name}">Read the BLS career profile</a></p>
-        </article>`).join("")}
-    </div>
-    <section class="question-panel reading-column" aria-labelledby="question-title">
-      <h2 id="question-title">${copy.questionTitle}</h2>
-      <p>${copy.instructions}</p>
-      <form id="question-form">
-        <fieldset>
-          <legend>${copy.legend}</legend>
-          ${Object.entries(questions).map(([id, label]) => `
-            <label class="choice">
-              <input type="radio" name="question" value="${id}" required ${data.question === id ? "checked" : ""}>
-              <span>${label}</span>
-            </label>`).join("")}
-        </fieldset>
-        <button class="primary" type="submit">${copy.save}</button>
-      </form>
-      <p id="saved-feedback" class="saved-feedback" ${data.question ? "" : "hidden"}>${data.question ? `${copy.saved}: ${questions[data.question]}` : ""}</p>
-      <a id="saved-link" class="text-action" href="#/saved" ${data.question ? "" : "hidden"}>Open saved question</a>
-    </section>`;
-}
-
-function familyView(copy, language) {
-  return `
-    <header class="page-heading family-heading">
-      <div>
-        <h1 tabindex="-1">${copy.nav[2]}</h1>
-        <p class="muted small">${copy.languages}</p>
-      </div>
-      <div class="language" role="group" aria-label="${copy.language}">
-        <button class="language-button" type="button" data-language="en" lang="en" aria-pressed="${language === "en"}">English</button>
-        <span aria-hidden="true">/</span>
-        <button class="language-button" type="button" data-language="es" lang="es" aria-pressed="${language === "es"}">Español</button>
-      </div>
-    </header>
-    <div class="family-layout">
-      <section class="event" aria-labelledby="family-event-title">
-        <p class="sample">${copy.sampleEvent}</p>
-        <h2 id="family-event-title">${copy.event}</h2>
-        <p>${copy.eventIntro}</p>
-        <details ${eventOpen ? "open" : ""}>
-          <summary class="event-disclosure">${copy.details}</summary>
-          <dl>
-            <dt>${copy.when}</dt><dd>${copy.time}</dd>
-            <dt>${copy.where}</dt><dd>${copy.location}</dd>
-          </dl>
-          <h3>${copy.expect}</h3>
-          <p>${copy.agenda}</p>
-        </details>
-      </section>
-      <aside class="family-aside" aria-labelledby="family-help-title">
-        <h2 id="family-help-title">${copy.help}</h2>
-        <p>${copy.prompt}</p>
-      </aside>
-    </div>`;
-}
-
-function updateStorageNote() {
-  const copy = content[viewLanguage()];
-  document.querySelector("#storage-note").textContent = storageAvailable ? copy.storage : copy.temporary;
-}
-
-function render() {
-  const language = viewLanguage();
-  const copy = content[language];
-  document.documentElement.lang = language;
-  document.title = `${pageTitle(currentRoute, copy)} | ${content.title}`;
-  document.querySelector("#skip").textContent = copy.skip;
-  document.querySelector("#sample").textContent = copy.sample;
-  const nav = document.querySelector("#nav");
-  nav.setAttribute("aria-label", copy.navigation);
-  nav.hidden = false;
-  nav.innerHTML = routes.map((route, index) =>
-    `<a href="#/${route}" ${route === currentRoute ? 'aria-current="page"' : ""}>${navigationLabels[language][index]}</a>`
-  ).join("");
-  if (currentRoute === "student") main.innerHTML = studentView();
-  if (currentRoute === "careers") main.innerHTML = careersView();
-  if (currentRoute === "family") main.innerHTML = familyView(copy, language);
-  if (currentRoute === "saved") main.innerHTML = savedView();
-  document.querySelector("#clear").textContent = copy.clear;
-  updateStorageNote();
-  footer.hidden = false;
-}
-
-function navigate(moveFocus) {
-  const requested = location.hash.slice(2);
-  currentRoute = location.hash.startsWith("#/") && routes.includes(requested) ? requested : "student";
-  if (location.hash !== `#/${currentRoute}`) history.replaceState(null, "", `#/${currentRoute}`);
-  eventOpen = false;
-  status.textContent = "";
-  render();
-  if (moveFocus) {
-    main.querySelector("h1").focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  }
-}
-
-document.querySelector("#skip").addEventListener("click", event => {
-  event.preventDefault();
-  main.focus();
+$("profile-form")?.addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target),stage=f.get("stage"),interest=f.get("interest");
+  if(!stages.includes(stage)||!interests.includes(interest))return;
+  data.stage=stage;data.interest=interest;save();refresh();profileStep(1);note("Demo plan updated.","plan-feedback");
 });
-
-main.addEventListener("submit", event => {
-  if (event.target.id !== "question-form") return;
-  event.preventDefault();
-  const selected = new FormData(event.target).get("question");
-  if (!knownQuestion(selected)) return;
-  data.question = selected;
-  persist();
-  updateStorageNote();
-  const message = `${content.careers.saved}: ${questions[selected]}`;
-  const feedback = document.querySelector("#saved-feedback");
-  feedback.textContent = message;
-  feedback.hidden = false;
-  document.querySelector("#saved-link").hidden = false;
-  status.textContent = storageAvailable ? message : `${message}. ${content.en.temporary}`;
+$("question-form")?.addEventListener("submit",e=>{
+  e.preventDefault();const q=new FormData(e.target).get("question");
+  if(!Object.hasOwn(questions,q))return;
+  data.question=q;save();refresh();note("Saved: "+questions[q],"question-feedback");
 });
+document.querySelectorAll(".save-career").forEach(b=>b.addEventListener("click",()=>{
+  const id=b.dataset.career;
+  if(!Object.hasOwn(careerNames,id))return;
+  const remove=data.careers.includes(id);
+  data.careers=remove?data.careers.filter(x=>x!==id):[...data.careers,id];
+  save();updateButtons();note(remove?"Career removed.":"Career saved to My plan.");
+}));
+document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>{
+  data.language=b.dataset.language==="es"?"es":"en";save();refresh();note(data.language==="es"?"Idioma actualizado.":"Language updated.");
+}));
+$("remove-question")?.addEventListener("click",()=>{data.question=null;save();refresh();note("Question removed.");$("saved").querySelector("a").focus();});
+$("clear").hidden=false;
+$("clear").addEventListener("click",()=>{ data=defaults();save(true);refresh();profileStep(1);note(available?"Demo data cleared.":"Demo selections reset."); });
+refresh();
 
-main.addEventListener("click", event => {
-  if (event.target.id === "remove") {
-    data.question = null;
-    persist();
-    render();
-    main.querySelector("h1").focus();
-    status.textContent = storageAvailable ? content.student.removed :
-      `${content.student.removed} ${content.en.temporary}`;
-  }
-
-  const language = event.target.closest("[data-language]")?.dataset.language;
-  if (currentRoute === "family" && (language === "en" || language === "es") && language !== data.language) {
-    eventOpen = main.querySelector("details").open;
-    data.language = language;
-    persist();
-    status.textContent = "";
-    render();
-    main.querySelector(`[data-language="${language}"]`).focus();
-  }
-});
-
-document.querySelector("#clear").addEventListener("click", () => {
-  const previousLanguage = viewLanguage();
-  if (currentRoute === "family") eventOpen = main.querySelector("details").open;
-  data = { ...defaults };
-  const cleared = persist(true);
-  render();
-  const copy = content[viewLanguage()];
-  status.textContent = cleared ? copy.cleared : copy.clearFailed;
-  if (previousLanguage !== viewLanguage()) {
-    const translation = document.createElement("span");
-    translation.lang = previousLanguage;
-    translation.textContent = " " + (cleared ? content[previousLanguage].cleared : content[previousLanguage].clearFailed);
-    status.append(translation);
-  }
-});
-
-loadData();
-navigate(false);
-window.addEventListener("hashchange", () => navigate(true));
-
+profileStep(1);
