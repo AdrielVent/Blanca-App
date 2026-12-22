@@ -1,5 +1,21 @@
 # Healthcare Career Readiness — visual and interaction rules
 
+## v0.6 — content-first educational reference site (2026-12-22)
+
+The previous version had working HTML but a generic hero and a weak visual focus. Replace that with an original, accessible school-to-career diagram that explains two actual career routes; the map is HTML, not decorative art or an image. An academic masthead, visible text navigation, a compact planning rail, route-specific green and blue, and a resource directory replace the previous template-like home page. Headings use Trebuchet MS with Arial fallback; no downloaded fonts, ornamental badges, giant banners, gradient backgrounds or new frameworks. The palette and layout are design decisions, not approved institutional branding.
+
+Historical source examples (original GitHub revisions, not copied):
+- [MDN learning-area school homepage, May 2017, HTML](https://github.com/mdn/learning-area/blob/ecf742752d51454d923b1df6f29475f8077138e7/css/styling-text/typesetting-a-homepage-finished/index.html) and [CSS](https://github.com/mdn/learning-area/blob/ecf742752d51454d923b1df6f29475f8077138e7/css/styling-text/typesetting-a-homepage-finished/style.css): useful separation of page structure, navigation and type.
+- [U.S. Web Design Standards 1.0, 2017](https://github.com/uswds/uswds/tree/v1.0.0): use a consistent header, plainly named links and accessible native controls.
+- [NC State Libraries Jekyll Academic, 2016](https://www.lib.ncsu.edu/projects/jekyll-academic): academic sites benefit from portable, content-oriented static pages.
+
+Developer discussions (community opinions, not empirical tests or proof of authorship):
+- [r/webdesign, audience and reference-led design](https://www.reddit.com/r/webdesign/comments/1tab7tz/built_10_websites_for_clients_in_4_months_heres/): choose a student-specific use case before designing.
+- [r/UXDesign, generic generated UI visual habits](https://www.reddit.com/r/UXDesign/comments/1tvt03p/aigenerated_ui_proves_people_value_design_but_not/): avoid meaningless decoration and repetitive styling.
+- [r/webdesign, critique of soulless websites](https://www.reddit.com/r/webdesign/comments/1vep7h8/i_think_our_website_looks_soulless/): make a genuine explanatory diagram rather than ornamental abstract graphics.
+
+The diagram reuses the already sourced illustrative content, not an approved school degree map. All existing six pages, local selections, language options, source links and redirects remain. No third-party Reddit connector or executable package was installed. Not user-tested, not verified in iPhone Safari, not an official student portal.
+
 ## v0.5 — traditional multi-page student resource
 
 Reference direction: 2010–2018 institutional and editorial sites, not a nostalgia parody. Keep genuine HTML documents, text links, native form controls, visible navigation, a restrained school-resource masthead, thin rules, white reading surfaces, Georgia and Arial, and a single forest-green action color. Blue distinguishes the mental health route with text labels; color never stands alone. No gradient, glass, ornamental cards, icons, dashboards full of metrics, artificial progress percentages, advertising, follower counts or copied platform branding.

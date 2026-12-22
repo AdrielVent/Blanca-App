@@ -1,10 +1,10 @@
-# Healthcare Career Readiness — v0.5
+# Healthcare Career Readiness — v0.6
 
 A fictional review prototype, not an official Hofstra or NYC Public Schools portal. It explores a student-friendly behavioral and mental health career resource based on the project coordinator's feedback.
 
 ## Use the demo
 
-- **Home:** choose guided exploration or browse independently.
+- **Home:** follow an original two-route career map, choose guided exploration or browse independently; access planning and official career resources.
 - **Careers:** compare two sourced career profiles and save a career or question.
 - **Pathways:** follow illustrative education/training routes. Save a pathway for later. The routes do not prescribe courses, degree credit, admissions or licensure.
 - **Resources:** curated official career and college information and a glossary.

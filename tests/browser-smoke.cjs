@@ -12,8 +12,12 @@ const path=require("node:path");
    await page.goto(base+name+".html");
    pass(width+" "+name+" no overflow",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    pass(width+" "+name+" unique heading and active nav",(await page.locator("h1:visible").count())===1&&(await page.locator("nav a[aria-current=page]").count())===1);
-   if(process.env.SCREENSHOT_DIR && [1440,390].includes(width)) await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,"blanca-v05-"+width+"-"+name+".png"),fullPage:true});
+   if(process.env.SCREENSHOT_DIR && [1440,390].includes(width)) await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,"blanca-v06-"+width+"-"+name+".png"),fullPage:true});
   }
+  await page.goto(base+"index.html");
+  await page.locator(".career-map").getByRole("link",{name:"Community health worker"}).click();
+  pass(width+" home route link",page.url().endsWith("pathways.html#community"));
+  await page.goto(base+"profile.html");
   await page.selectOption("#stage","11");await page.getByRole("button",{name:"Continue"}).click();
   pass(width+" step 2",await page.locator("#profile-step2").isVisible());
   await page.getByRole("button",{name:"Back"}).click();pass(width+" back retains stage",await page.locator("#stage").inputValue()==="11");
